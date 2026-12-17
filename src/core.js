@@ -13,9 +13,10 @@ export async function mount(stage, reduced) {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
     if (!context) return;
-    const [{scene:model},golf] = await Promise.all([
+    const [{scene:model},golf,crest] = await Promise.all([
         new GLTFLoader().loadAsync('/models/core.glb'),
         new T.TextureLoader().loadAsync('/images/node-daily6.webp'),
+        new T.TextureLoader().loadAsync('/images/shlob-crest.png'),
         document.fonts.ready
     ]);
     if (reduced.matches) return;
@@ -36,7 +37,8 @@ export async function mount(stage, reduced) {
     let inMap=false;
     const camera = new T.OrthographicCamera(-280,280,360,-360,1,2000);
     camera.position.z=800;
-    const mark = productMark(model,golf,hockeyTexture());
+    const mark = productMark(model,golf,hockeyTexture(crest.image));
+    crest.dispose();
     scene.add(mark.group, new T.HemisphereLight(0xe4f8ff,0x4f79cc,2.4));
     function light(color, strength, x, y, z) {
         const lamp = new T.DirectionalLight(color,strength);

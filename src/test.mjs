@@ -96,3 +96,15 @@ test('3D product faces and rotating hub align with the original SVG links',async
         assert.ok(box.min.x>=-280 && box.max.x<=280 && box.min.y>=-360 && box.max.y<=360);
     }
 });
+
+test('SHLOB leads with playoffs and ships the new artwork', () => {
+    const html = readFileSync('dist/public/index.html', 'utf8');
+    const section = html.split('id="shlob"')[1].split('</section>')[0];
+    const links = [...section.matchAll(/href="https:\/\/shlobsports\.com(\/[^"]*)"/g)].map(match => match[1]);
+    assert.deepEqual(links, ['/playoffs', '/', '/regular-season', '/best-puck']);
+    for (const name of ['shlob-crest.png', 'shlob-playoffs.webp']) {
+        assert.ok(html.includes('/images/' + name));
+        assert.ok(existsSync('dist/public/images/' + name));
+    }
+    assert.ok(readFileSync('dist/public/core.js', 'utf8').includes('/images/shlob-crest.png'));
+});

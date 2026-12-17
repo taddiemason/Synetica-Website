@@ -52,7 +52,7 @@ to the master. The GLB uses browser-controlled transforms, separate from the Ble
 timeline. The web scene expects Rotor0, Rotor1, Rotor2 and Processor prefixes.
 Preserve the model origin when editing. src/mark.js places the GLB in the IT hub.
 Its orthographic camera matches the original SVG coordinates. The Daily 6 texture
-comes from node-daily6.webp and the SHLOB face uses the local font.
+comes from node-daily6.webp and the SHLOB face pairs the local font with shlob-crest.png. Copy club-512.png and playoff-puck.webp from Playoff-Fantasy/client/public as shlob-crest.png and shlob-playoffs.webp when refreshing the artwork.
 
 Styles use the original local Atkinson font, system monospace, cyan for action
 and violet for secondary illumination. Shared classes include wrap, tag, button,

@@ -66,9 +66,9 @@ canvas {width:100%;height:100%;display:block}
 .mark {overflow:visible}
 .mark-lines {stroke:var(--silver);stroke-width:34}
 .mark-ring,.mark-hub {fill:#00b3b3}
-.mark-shlob {fill:var(--deep)}
+.mark-shlob {fill:#091522}
 .mark text {font-size:54px;font-weight:800;fill:var(--void)}
-.mark .mark-shlob-text {fill:var(--cyan)}
+.mark .mark-shlob-text {fill:#f5ecd5;font-size:38px}
 .mark a {cursor:pointer;outline:none}
 .mark a>* {pointer-events:all}
 .ready .mark-lines,.ready .mark a>* {opacity:0}
@@ -88,7 +88,7 @@ canvas {width:100%;height:100%;display:block}
 #pause.paused:before {content:"▷"}
 .golf,.shlob,.it,.contact,.site-footer {border-top:1px solid var(--line)}
 .golf {background:var(--obsidian)}
-.shlob {background:linear-gradient(120deg,var(--deep),var(--void))}
+.shlob {background:#091522;padding-block:var(--section)}
 .it {background:linear-gradient(110deg,#051824,var(--obsidian) 65%)}
 .modules {display:grid;grid-template-columns:20% 1fr;align-items:start}
 .network {stroke:var(--cyan);fill:var(--deep);width:100%;height:360px}
@@ -112,14 +112,18 @@ details p {padding:0 1rem 1rem}
 .courses img { width: 100%;  }
 .courses span { display: block; margin-top: 0.6rem; font-weight: 500; line-height: 1.3; }
 
-/* Facts: shared by SHLOB and IT */
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
-.facts dt { font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
-.facts dd { margin-top: 0.4rem; max-width: 32ch; }
-
 /* SHLOB */
-.shlob dd { color: #a9b6c3; }
-.shlob-shot { width: 100%; margin-top: clamp(3rem, 6vw, 5rem); border: 1px solid #22303f; border-bottom: 0;  }
+.shlob-grid {align-items:center}
+.shlob h2 {color:#f5ecd5}
+.shlob .tag {color:#a9d9ff}
+.shlob .tag:before {background:#e74c46;box-shadow:none}
+.pool-copy {margin-top:1rem;max-width:48ch}
+.shlob-shot {width:100%;height:auto;border-bottom:4px solid #e74c46}
+.shlob-home {display:inline-block;padding:.8rem 0;margin:1rem 0 0 1.25rem}
+.season-links {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 5vw;margin-top:3rem}
+.season-links a {border-top:1px solid #425a73;padding-top:1.25rem}
+.season-links strong {display:block;color:#a9d9ff;font-size:1.35rem;margin-bottom:.5rem}
+.season-links a:hover strong,.shlob-home:hover {text-decoration:underline;text-underline-offset:.2em}
 
 /* IT */
 .it { padding-block: var(--section); }
@@ -152,14 +156,14 @@ textarea { resize: vertical; }
 @media (max-width: 640px) {
     .golf-shot { height: auto; max-height: 85vh; object-position: 50% 80%; }
     .courses { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-    .facts, form { grid-template-columns: minmax(0, 1fr); }
-    .shlob-shot { width: 230%; max-width: none; margin-left: -65%; }
+    .season-links, form { grid-template-columns: minmax(0, 1fr); }
+    .shlob-home {display:block;width:fit-content;margin-left:0}
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }
 .courses {padding:0}
-dt,label {color:var(--white)}
+label {color:var(--white)}
 address a {text-decoration:underline;text-underline-offset:.2em}
 form,label,input,textarea {min-width:0}
 input:focus,textarea:focus {border-color:var(--cyan)}

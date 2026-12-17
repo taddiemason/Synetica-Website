@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Synetica | Daily 6 golf, SHLOB Fantasy Sports and IT services in Buffalo, NY</title>
-    <meta name="description" content="Synetica is the Buffalo, New York company behind Daily 6 golf and SHLOB Fantasy Sports. We also do IT and cybersecurity work for businesses in Western New York.">
+    <meta name="description" content="Buffalo’s Synetica builds Daily 6 golf and SHLOB fantasy hockey playoff pools and provides IT and cybersecurity services in Western New York.">
     <meta name="theme-color" content="#030508">
     <link rel="canonical" href="https://synetica.us/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Synetica">
     <meta property="og:title" content="Synetica: we make games. We also do IT.">
-    <meta property="og:description" content="The Buffalo company behind Daily 6 golf and SHLOB Fantasy Sports.">
+    <meta property="og:description" content="Daily 6 golf, SHLOB fantasy hockey playoff pools and IT services from Buffalo, NY.">
     <meta property="og:url" content="https://synetica.us/">
     <meta property="og:image" content="https://synetica.us/images/social-card.png">
     <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=nodes2">
+    <link rel="stylesheet" href="/styles.css?v=playoffs1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -77,13 +77,14 @@
                             <text text-anchor="middle" y="9">Daily 6 golf ↗</text>
                         </g>
                     </a>
-                    <a href="#shlob" aria-label="SHLOB Fantasy Sports">
+                    <a href="#shlob" aria-label="SHLOB Fantasy Sports playoff hockey pools">
                         <circle class="mark-ring" cx="150" cy="570" r="136"/>
                         <circle class="mark-shlob" cx="150" cy="570" r="118"/>
-                        <text class="mark-shlob-text" x="150" y="588" text-anchor="middle">SHLOB</text>
+                        <image href="/images/shlob-crest.png" x="87" y="476" width="126" height="126"/>
+                        <text class="mark-shlob-text" x="150" y="638" text-anchor="middle">SHLOB</text>
                         <g class="destination" aria-hidden="true" transform="translate(150 665)">
                             <rect x="-110" y="-24" width="220" height="48" rx="5"/>
-                            <text text-anchor="middle" y="9">Fantasy hockey ↗</text>
+                            <text text-anchor="middle" y="9">Playoff pools ↗</text>
                         </g>
                     </a>
                     <a href="#it" aria-label="IT and cybersecurity">
@@ -132,20 +133,24 @@
         <section class="shlob" id="shlob" aria-labelledby="shlob-title">
             <div class="wrap shlob-grid">
                 <div>
-                    <p class="tag">02 &nbsp; / &nbsp; Fantasy hockey</p>
+                    <p class="tag">02 &nbsp; / &nbsp; Playoff fantasy hockey</p>
                     <h2 id="shlob-title">SHLOB Fantasy Sports</h2>
-                    <p class="lead">Fantasy hockey, run the way your league wants it.</p>
-                    <a class="button" href="https://shlobsports.com">Start a league</a>
+                    <p class="lead">Who’s still scoring for you in June?</p>
+                    <p class="pool-copy">Everyone picks from the same NHL player pool. No draft to schedule. When a team gets knocked out, you keep the points its players earned, but you can’t replace them.</p>
+                    <a class="button" href="https://shlobsports.com/playoffs">Start a playoff pool</a>
+                    <a class="shlob-home" href="https://shlobsports.com/">Visit SHLOB ↗</a>
                 </div>
-                <dl class="facts">
-                    <div><dt>Two kinds of season</dt><dd>Run a playoff pool in the spring or a full league from opening night.</dd></div>
-                    <div><dt>Live drafts</dt><dd>Snake or auction, with keepers, waivers and trades if you want them.</dd></div>
-                    <div><dt>Best Puck</dt><dd>Build a roster once. The app works out your best players and only they score.</dd></div>
-                    <div><dt>Scoring that updates itself</dt><dd>Stats come straight from the NHL all season long.</dd></div>
-                </dl>
+                <img class="shlob-shot" src="/images/shlob-playoffs.webp" width="1450" height="1100" loading="lazy" alt="SHLOB Fantasy Hockey puck on scratched rink ice, stamped Buffalo 1985.">
             </div>
-            <div class="wrap">
-                <img class="shlob-shot" src="/images/shlob-home.webp" width="1800" height="612" loading="lazy" alt="The SHLOB Fantasy Sports home page.">
+            <div class="wrap season-links">
+                <a href="https://shlobsports.com/regular-season">
+                    <strong>Regular season ↗</strong>
+                    Run a snake draft or auction, make trades and pick up free agents. NHL stats update your standings automatically.
+                </a>
+                <a href="https://shlobsports.com/best-puck">
+                    <strong>Best Puck ↗</strong>
+                    Pick your roster and let SHLOB count your best players each week or over the full season.
+                </a>
             </div>
         </section>
 
@@ -208,6 +213,6 @@
         <p>© 2026 Synetica Ltd. All rights reserved.</p>
         <p>Synetica and SHLOB Fantasy Sports are not affiliated with the NHL.</p>
     </footer>
-    <script src="/script.js?v=nodes2" defer></script>
+    <script src="/script.js?v=playoffs1" defer></script>
 </body>
 </html>

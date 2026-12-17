@@ -62,16 +62,17 @@ export function productMark(model, golf, hockey) {
     return {group,animate};
 }
 
-export function hockeyTexture() {
+export function hockeyTexture(crest) {
     const label=document.createElement('canvas');
     label.width=label.height=512;
     const ctx=label.getContext('2d');
-    ctx.fillStyle='#060a12';
+    ctx.fillStyle='#091522';
     ctx.fillRect(0,0,512,512);
-    ctx.fillStyle='#22d3ee';
-    ctx.font='800 118px "Atkinson Hyperlegible Next", sans-serif';
+    ctx.drawImage(crest,119,52,274,274);
+    ctx.fillStyle='#f5ecd5';
+    ctx.font='800 82px "Atkinson Hyperlegible Next", sans-serif';
     ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText('SHLOB',256,260,425);
+    ctx.textBaseline='alphabetic';
+    ctx.fillText('SHLOB',256,404,405);
     return new T.CanvasTexture(label);
 }

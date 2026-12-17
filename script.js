@@ -59,7 +59,7 @@ highlight();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.querySelector('.stage');
 if (!reduced.matches && !navigator.connection?.saveData) {
-    const start = () => import('./core.js?v=nodes2').then(module => module.mount(stage, reduced))
+    const start = () => import('./core.js?v=playoffs1').then(module => module.mount(stage, reduced))
         .catch(error => console.warn('Using the static product mark.', error));
     if (document.readyState === 'complete') start();
     else addEventListener('load', start, {once:true});
