@@ -2,7 +2,7 @@
 
 The site at [synetica.us](https://synetica.us). It presents Synetica Ltd as the maker of
 Daily 6 and SHLOB Fantasy Sports, with IT services second. Plain HTML, CSS and
-JavaScript with no build step, served by a Cloudflare Worker.
+JavaScript with a lazy-loaded Three.js enhancement, served by a Cloudflare Worker.
 
 | File | What it does |
 | --- | --- |
@@ -12,7 +12,7 @@ JavaScript with no build step, served by a Cloudflare Worker.
 | `worker.js` | `POST /api/contact`; everything else goes to static assets |
 | `lib/email.js` | Contact email template and sending |
 | `_headers`, `_redirects` | Security and cache headers, and redirects from removed pages |
-| `.assetsignore` | Keeps source and config from being served publicly |
+| `src/assets.mjs` | Copies the public files to `dist/public` for Wrangler |
 
 After changing `styles.css` or `script.js`, bump the `?v=` in the HTML: both are cached
 for a day. `lib/email.js` has its own copy of the palette because HTML email needs inline
@@ -21,8 +21,13 @@ styles.
 ## Running and deploying
 
 ```bash
-npx wrangler dev
+npm ci
+npm run build
+npm test
+npm run dev
 ```
+
+See [Digital Core](docs/digital-core.md) for modeling, QA and maintenance.
 
 **Pushing to `main` deploys to production** through Cloudflare Workers Builds. If the
 branch is renamed, update it under Workers & Pages → synetica-website → Settings →

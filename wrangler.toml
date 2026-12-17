@@ -2,11 +2,12 @@ name = "synetica-website"
 main = "worker.js"
 compatibility_date = "2025-12-08"
 
-# Serve static assets from the current directory. Source and config files are
-# excluded via .assetsignore — without it, /worker.js and /wrangler.toml are
-# publicly downloadable.
+[build]
+command = "node src/assets.mjs"
+watch_dir = ["index.html", "404.html", "styles.css", "script.js", "core.js", "images", "models", "fonts", "_headers", "_redirects"]
+
 [assets]
-directory = "."
+directory = "./dist/public"
 binding = "ASSETS"
 not_found_handling = "404-page"
 

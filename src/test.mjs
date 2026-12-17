@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync, readdirSync} from 'node:fs';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import worker from '../worker.js';
+import {network} from "./network.js";
+
+const post = fields => new Request('https://example.invalid/api/contact', {
+    method:'POST',body:new URLSearchParams(fields)
+});
+const input = {name:'<Tester>',email:'qa@example.invalid',message:'Test only'};
+test('contact validation, method restriction and honeypot',async()=>{
+    const env={};
+    assert.equal((await worker.fetch(new Request(post({}).url),env)).status,405);
+    assert.equal((await worker.fetch(post({}),env)).status,400);
+    assert.equal((await worker.fetch(post({_hp:'trap'}),env)).status,200);
+});
+test('contact awaits mock delivery and escapes markup',async()=>{
+    const sent=[];
+    const response=await worker.fetch(post(input),{
+        EMAIL_FROM:'sender@example.invalid',CONTACT_TO:'target@example.invalid',
+        EMAIL:{send:async m=>{sent.push(m)}}
+    });
+    assert.equal(response.status,200);
+    assert.deepEqual(await response.json(),{success:true});
+    assert.equal(sent.length,1);
+    assert.equal(sent[0].replyTo,input.email);
+    assert.match(sent[0].html,/&lt;Tester&gt;/);
+});
+test('no success when delivery fails',async()=>{
+    const response=await worker.fetch(post(input),{});
+    assert.equal(response.status,500);
+    assert.equal((await response.json()).success,false);
+});
+test('published pages, references, redirects, and source isolation',()=>{
+    const root='dist/public';
+    for(const page of ['/index.html','/404.html']){
+        const html=readFileSync(root+page,'utf8');
+        for(const [,url] of html.matchAll(/(?:href|src|srcset)="([^"?]+)/g)){
+            if(url.startsWith('/')) assert.ok(existsSync(root+url),url);
+            if(url.startsWith('#')) assert.ok(html.includes('id="'+url.slice(1)+'"'),url);
+        }
+    }
+    const html=readFileSync(root+'/index.html','utf8');
+    for (const [,id] of readFileSync(root+'/_redirects','utf8').matchAll(/\/#(\S+)/g))
+        assert.ok(html.includes('id="'+id+'"'));
+    for(const path of readdirSync(root,{recursive:true}))
+        assert.doesNotMatch(path,/^(lib|src|blender|worker|node_modules|\.git)|\.(toml|py|blend|map)$/);
+});
+test('Three loads each independent rotor, processor and emissive material',async()=>{
+    const file=readFileSync('dist/public/models/core.glb');
+    const {scene}=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.length),'');
+    for(const prefix of ['Processor','Rotor0','Rotor1','Rotor2']){
+        assert.ok(scene.children.some(o=>o.name.startsWith(prefix)&&o.material.emissive.getHex()));
+    }
+});
+test('service network exposes six projected targets and selects a service',()=>{
+    const items=Array.from({length:6},()=>({open:false,querySelector:()=>({focus(){}}),scrollIntoView(){}}));
+    global.document={querySelectorAll:()=>items};
+    const graph=network();
+    let target;
+    graph.draw({render(scene,camera){
+        camera.updateMatrixWorld();
+        scene.updateMatrixWorld();
+        const group=scene.children.find(o=>o.isGroup);
+        assert.equal(group.children.length,18);
+        const orb=group.children[0];
+        target=orb.getWorldPosition(orb.position.clone()).project(camera);
+    }},0,0,0);
+    graph.select({clientX:target.x+1,clientY:1-target.y,currentTarget:{
+        getBoundingClientRect:()=>({left:0,top:0,width:2,height:2})
+    }});
+    assert.equal(items[0].open,true);
+    delete global.document;
+});

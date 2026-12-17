@@ -1,0 +1,17 @@
+{
+  "name": "synetica-digital-core",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/core.js --bundle --format=esm --minify --outfile=core.js && node src/assets.mjs",
+    "test": "node --test src/test.mjs",
+    "dev": "wrangler dev --local"
+  },
+  "dependencies": {
+    "three": "0.171.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "wrangler": "4.173.1"
+  }
+}

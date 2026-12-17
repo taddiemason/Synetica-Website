@@ -27,3 +27,4 @@ yarn-error.log*
 # Build outputs
 .cache/
 .output/
+*.blend[0-9]*

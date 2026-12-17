@@ -1,7 +1,4 @@
-# [assets] directory is "." in wrangler.toml, so everything in the repo would
-# otherwise be served over HTTP — /worker.js, /wrangler.toml, and the old
-# /functions/*.js (with keys) were all returning 200 before this existed.
-# Same syntax as .gitignore.
+# Defense in depth if assets ever revert to serving the repository root.
 worker.js
 lib/
 wrangler.toml
@@ -9,7 +6,11 @@ wrangler.toml
 .gitignore
 README.md
 .git/
-.wrangler
-node_modules
+.wrangler/
+node_modules/
 package.json
 package-lock.json
+blender/
+src/
+docs/
+dist/

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Synetica | Daily 6 golf, SHLOB Fantasy Sports and IT services in Buffalo, NY</title>
     <meta name="description" content="Synetica is the Buffalo, New York company behind Daily 6 golf and SHLOB Fantasy Sports. We also do IT and cybersecurity work for businesses in Western New York.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#030508">
     <link rel="canonical" href="https://synetica.us/">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=20261217">
+    <link rel="stylesheet" href="/styles.css?v=core1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,49 +48,52 @@
 
     <header class="site-header wrap">
         <a class="logo" href="/"><img src="/images/synetica-logo.png" width="350" height="98" alt="Synetica"></a>
-        <nav aria-label="Main">
+        <button class="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+        <nav id="links" aria-label="Main">
             <a href="#daily-6">Daily 6</a>
             <a href="#shlob">SHLOB</a>
             <a href="#it">IT services</a>
-            <a href="#contact">Contact</a>
+            <a class="button" href="#contact">Contact</a>
         </nav>
     </header>
 
     <main id="main">
-        <!-- The Synetica mark at full size: the products are its two teal nodes. -->
-        <section class="hero wrap">
-            <svg class="mark" viewBox="0 0 560 720" role="group" aria-label="Our products">
-                <defs>
-                    <clipPath id="node-a"><circle cx="150" cy="150" r="118"/></clipPath>
-                </defs>
-                <g class="mark-lines" aria-hidden="true">
-                    <path pathLength="1" d="M150 150 L460 360"/>
-                    <path pathLength="1" d="M150 570 L460 360"/>
-                </g>
-                <circle class="mark-hub" cx="460" cy="360" r="72" aria-hidden="true"/>
-                <a href="#daily-6" aria-label="Daily 6 golf">
-                    <circle class="mark-ring" cx="150" cy="150" r="136"/>
-                    <image href="/images/node-daily6.webp" x="32" y="32" width="236" height="236" clip-path="url(#node-a)"/>
-                </a>
-                <a href="#shlob" aria-label="SHLOB Fantasy Sports">
-                    <circle class="mark-ring" cx="150" cy="570" r="136"/>
-                    <circle class="mark-shlob" cx="150" cy="570" r="118"/>
-                    <text class="mark-shlob-text" x="150" y="588" text-anchor="middle">SHLOB</text>
-                </a>
-            </svg>
-            <div class="hero-copy">
-                <h1><span>We make games.</span> <span>We also do IT.</span></h1>
-                <p>Synetica is the Buffalo, New York company behind Daily 6 golf and SHLOB Fantasy Sports. We also handle IT and cybersecurity for businesses in Western New York.</p>
+        <section class="hero" aria-labelledby="headline">
+            <div class="stage">
+                <picture>
+                    <source media="(max-width: 640px)" srcset="/images/core-small.webp">
+                    <img src="/images/core.webp" width="1100" height="1100" fetchpriority="high" alt="The Synetica mark suspended inside three mechanical rings above rows of servers.">
+                </picture>
+                <div id="scene" aria-hidden="true"></div>
+            </div>
+            <div class="wrap">
+                <div class="hero-copy">
+                    <p class="tag">Synetica &nbsp; / &nbsp; Buffalo, NY</p>
+                    <h1 id="headline">We make games.<br><span>We also do IT.</span></h1>
+                    <p class="lead">We build Daily 6 golf and SHLOB Fantasy Sports, and provide IT support and cybersecurity for businesses in Western New York.</p>
+                    <div class="actions">
+                        <a class="button" href="#daily-6">Explore games</a>
+                        <a class="button secondary" href="#it">IT services</a>
+                    </div>
+                </div>
+                <div class="rail">
+                    <a href="#daily-6">↓ &nbsp; Scroll to explore</a>
+                    <div id="controls" hidden>
+                        <button id="split" aria-pressed="false">Explode core</button>
+                        <button id="pause">Pause motion</button>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section class="golf" id="daily-6" aria-labelledby="golf-title">
             <picture>
                 <source media="(max-width: 640px)" srcset="/images/daily6-sarajevo-tall.webp" width="645" height="1140">
-                <img class="golf-shot" src="/images/daily6-sarajevo.webp" width="2000" height="1075" alt="Daily 6 in play: a golfer on the first tee at Sarajevo, with autumn trees lining the fairway.">
+                <img loading="lazy" class="golf-shot" src="/images/daily6-sarajevo.webp" width="2000" height="1075" alt="Daily 6 in play: a golfer on the first tee at Sarajevo, with autumn trees lining the fairway.">
             </picture>
             <div class="wrap golf-copy">
                 <div>
+                    <p class="tag">01 &nbsp; / &nbsp; Browser golf</p>
                     <h2 id="golf-title">Daily 6</h2>
                     <p class="lead">Six holes of golf a day, one swipe a shot.</p>
                     <a class="button" href="https://golf.synetica.us">Play Daily 6</a>
@@ -110,6 +113,7 @@
         <section class="shlob" id="shlob" aria-labelledby="shlob-title">
             <div class="wrap shlob-grid">
                 <div>
+                    <p class="tag">02 &nbsp; / &nbsp; Fantasy hockey</p>
                     <h2 id="shlob-title">SHLOB Fantasy Sports</h2>
                     <p class="lead">Fantasy hockey, run the way your league wants it.</p>
                     <a class="button" href="https://shlobsports.com">Start a league</a>
@@ -129,23 +133,35 @@
         <section class="it" id="it" aria-labelledby="it-title">
             <div class="wrap it-grid">
                 <div>
+                    <p class="tag">03 &nbsp; / &nbsp; Business services</p>
                     <h2 id="it-title">IT and cybersecurity</h2>
                     <p class="lead">We build and run our own software, and we bring the same skills to local businesses.</p>
                     <a class="button" href="#contact">Ask about IT work</a>
+                    <div id="map" hidden>
+                        <div id="topology" aria-hidden="true"></div>
+                        <button id="map-pause">Pause motion</button>
+                    </div>
                 </div>
-                <dl class="facts">
-                    <div><dt>Cybersecurity</dt><dd>Finding the weak spots in your systems and accounts, and closing them.</dd></div>
-                    <div><dt>Managed IT</dt><dd>Looking after your computers, accounts and everyday support.</dd></div>
-                    <div><dt>Cloud</dt><dd>Moving to cloud services, and keeping them tidy afterwards.</dd></div>
-                    <div><dt>Networks</dt><dd>Wi-Fi, firewalls and switches, set up to suit your building.</dd></div>
-                    <div><dt>Backup and recovery</dt><dd>Copies of your data, and a plan for getting it back.</dd></div>
-                    <div><dt>Websites and consulting</dt><dd>A new site, or advice before you spend money on something.</dd></div>
-                </dl>
+                <div class="modules">
+                    <svg class="network" viewBox="0 0 100 360" aria-hidden="true">
+                        <path d="M0 180H24L62 30H100 M24 180L72 90H100 M24 180L72 150H100 M24 180L72 210H100 M24 180L72 270H100 M24 180L62 330H100"/>
+                        <circle cx="24" cy="180" r="8"/>
+                    </svg>
+                    <div>
+                        <details name="service"><summary>Cybersecurity</summary><p>Finding the weak spots in your systems and accounts, and closing them.</p></details>
+                        <details name="service"><summary>Managed IT</summary><p>Looking after your computers, accounts and everyday support.</p></details>
+                        <details name="service"><summary>Cloud</summary><p>Moving to cloud services, and keeping them tidy afterwards.</p></details>
+                        <details name="service"><summary>Networks</summary><p>Wi-Fi, firewalls and switches, set up to suit your building.</p></details>
+                        <details name="service"><summary>Backup and recovery</summary><p>Copies of your data, and a plan for getting it back.</p></details>
+                        <details name="service"><summary>Websites and consulting</summary><p>A new site, or advice before you spend money on something.</p></details>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section class="contact wrap" id="contact" aria-labelledby="contact-title">
             <div>
+                <p class="tag">04 &nbsp; / &nbsp; Get in touch</p>
                 <h2 id="contact-title">Contact</h2>
                 <p class="lead">Tell us what you need, or what broke in the game.</p>
                 <address>
@@ -173,6 +189,6 @@
         <p>© 2026 Synetica Ltd. All rights reserved.</p>
         <p>Synetica and SHLOB Fantasy Sports are not affiliated with the NHL.</p>
     </footer>
-    <script src="/script.js?v=20261217" defer></script>
+    <script src="/script.js?v=core1" defer></script>
 </body>
 </html>
