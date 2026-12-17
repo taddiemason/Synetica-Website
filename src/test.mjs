@@ -34,10 +34,13 @@ test('no success when delivery fails',async()=>{
 });
 test('published pages, references, redirects, and source isolation',()=>{
     const root='dist/public';
-    for(const page of ['/index.html','/404.html']){
+    for(const page of ['/index.html','/404.html','/terms.html','/privacy.html']){
         const html=readFileSync(root+page,'utf8');
         for(const [,url] of html.matchAll(/(?:href|src|srcset)="([^"?]+)/g)){
-            if(url.startsWith('/')) assert.ok(existsSync(root+url),url);
+            if(url.startsWith('/')) {
+                const path=url.split('#')[0];
+                assert.ok(existsSync(root+path) || existsSync(root+path+'.html'),url);
+            }
             if(url.startsWith('#')) assert.ok(html.includes('id="'+url.slice(1)+'"'),url);
         }
     }
@@ -107,4 +110,17 @@ test('SHLOB leads with playoffs and ships the new artwork', () => {
         assert.ok(existsSync('dist/public/images/' + name));
     }
     assert.ok(readFileSync('dist/public/core.js', 'utf8').includes('/images/shlob-crest.png'));
+});
+
+test('publisher notices, policies and contact disclosure ship together', () => {
+    for (const file of ['index', '404', 'terms', 'privacy']) {
+        const html=readFileSync('dist/public/'+file+'.html','utf8');
+        assert.match(html,/© 2026 Synetica Ltd/);
+        assert.match(html,/Daily 6™/);
+        assert.match(html,/National Hockey League/);
+        assert.match(html,/href="\/privacy"/);
+        assert.match(html,/href="\/terms"/);
+        assert.doesNotMatch(html,/®/);
+    }
+    assert.match(readFileSync('dist/public/index.html','utf8'),/<form[^>]*>[\s\S]*?form-privacy[\s\S]*?<\/form>/);
 });

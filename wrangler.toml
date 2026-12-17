@@ -4,7 +4,7 @@ compatibility_date = "2025-12-08"
 
 [build]
 command = "node src/assets.mjs"
-watch_dir = ["index.html", "404.html", "styles.css", "script.js", "core.js", "images", "models", "fonts", "_headers", "_redirects"]
+watch_dir = ["index.html", "404.html", "privacy.html", "terms.html", "styles.css", "script.js", "core.js", "images", "models", "fonts", "_headers", "_redirects"]
 
 [assets]
 directory = "./dist/public"
