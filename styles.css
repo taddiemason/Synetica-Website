@@ -38,7 +38,7 @@ a:hover,button:hover,summary:hover,[aria-current] {color:var(--cyan)}
 .site-header {position:fixed;z-index:5;top:1.25rem;inset-inline:0;display:flex;align-items:center;justify-content:space-between;background:#070a10e8;backdrop-filter:blur(15px);border:1px solid var(--line);border-left:2px solid var(--cyan);padding:1rem 1.6rem;transition:padding var(--speed),top var(--speed)}
 .compact {padding-block:.5rem;top:.5rem}
 .logo img {width:10rem;filter:invert(1) hue-rotate(180deg) brightness(1.4)}
-nav,.actions,#controls,.rail {display:flex;align-items:center;gap:clamp(1rem,3vw,3.25rem)}
+nav {display:flex;align-items:center;gap:clamp(1rem,3vw,3.25rem)}
 nav a {font-weight:600;padding-block:.6rem}
 .menu {display:none}
 .button {display:inline-flex;align-items:center;justify-content:center;gap:1.35rem;padding:.85rem 1.4rem;min-height:46px;margin-top:2rem;font-weight:650;background:linear-gradient(110deg,#00f0ff10 35%,#00f0ff32 50%,#00f0ff10 65%) right/300% 100%;border:1px solid var(--cyan);color:var(--cyan);transition:background-position .5s,box-shadow var(--speed);position:relative}
@@ -49,23 +49,42 @@ nav a {font-weight:600;padding-block:.6rem}
 .button:active {transform:translateY(2px)}
 nav .button {margin:0;padding:.45rem 1.2rem}
 .secondary {border-color:var(--steel);color:var(--white);background-color:var(--carbon)}
-.actions {gap:1rem;flex-wrap:wrap;margin-top:2rem}
-.actions .button {margin:0}
-.tag,.rail,.menu {font:var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.tag,.menu {font:var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .tag {margin-bottom:1.65rem;display:flex;align-items:center;gap:1rem}
 .tag:before {content:"";width:2rem;height:2px;background:currentColor;box-shadow:var(--glow)}
-.hero {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 55%,#102041,transparent 58%)}
-.hero .wrap {min-height:max(44rem,100svh);display:flex;align-items:center;padding-block:9rem 8rem;position:relative}
-.hero-copy {width:53%}
-.stage {position:absolute;width:min(59vw,108svh,68rem);aspect-ratio:1;left:calc(50% + min(24vw,27rem));top:51%;transform:translate(-50%,-50%);mask-image:radial-gradient(circle,#000 46%,transparent 71%);z-index:-1}
-.stage img,#scene,canvas {width:100%;height:100%}
-#scene {position:absolute;inset:0;opacity:0;transition:opacity .7s}
-.ready #scene {opacity:1;background:center/cover url('/images/chamber.webp')}
-.rail {position:absolute;bottom:1.5rem;width:100%;justify-content:space-between;border-top:1px solid #45536999;padding-top:.6rem;color:var(--silver);background:linear-gradient(transparent,#030508ba)}
-.rail a,.rail button,.menu {padding:.85rem .2rem}
-.rail button {text-transform:uppercase;letter-spacing:.06em}
-.rail button:before {content:"+";color:var(--cyan);margin-right:.65rem}
-#pause:before {content:"Ⅱ"}
+.hero {
+    display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    gap:clamp(1.5rem,4vw,4rem);align-items:center;
+    padding-block:clamp(8rem,10vw,11rem) clamp(3rem,7vw,6rem);
+}
+.hero h1 span {display:block;color:var(--white)}
+.hero h1 span+span {color:var(--cyan)}
+.stage {position:relative;width:min(100%,31rem);aspect-ratio:7/9;justify-self:center}
+#scene,.mark {position:absolute;inset:0;width:100%;height:100%}
+#scene {pointer-events:none;filter:drop-shadow(0 12px 22px #00ddee22)}
+canvas {width:100%;height:100%;display:block}
+.mark {overflow:visible}
+.mark-lines {stroke:var(--silver);stroke-width:34}
+.mark-ring,.mark-hub {fill:#00b3b3}
+.mark-shlob {fill:var(--deep)}
+.mark text {font-size:54px;font-weight:800;fill:var(--void)}
+.mark .mark-shlob-text {fill:var(--cyan)}
+.mark a {cursor:pointer;outline:none}
+.mark a>* {pointer-events:all}
+.ready .mark-lines,.ready .mark a>* {opacity:0}
+.mark a:is(:hover,:focus-visible) circle:first-child {
+    stroke:var(--cyan);stroke-width:6;opacity:1
+}
+.ready .mark a:is(:hover,:focus-visible) circle:first-child {fill:transparent}
+.mark a:focus-visible circle:first-child {stroke:var(--amber)}
+.mark .destination {opacity:0;pointer-events:none;fill:var(--deep)}
+.mark .destination rect {stroke:var(--cyan);stroke-width:2}
+.mark .destination text {font-size:25px;font-weight:600;fill:var(--white)}
+.mark a:is(:hover,:focus-visible) .destination {opacity:1}
+.menu,#pause {padding:.85rem .2rem}
+#pause {font:var(--mono);color:var(--muted);margin-top:.75rem}
+#pause:hover {color:var(--white)}
+#pause:before {content:"Ⅱ";color:var(--cyan);margin-right:.65rem}
 #pause.paused:before {content:"▷"}
 .golf,.shlob,.it,.contact,.site-footer {border-top:1px solid var(--line)}
 .golf {background:var(--obsidian)}
@@ -125,6 +144,8 @@ textarea { resize: vertical; }
 .missing { padding-block: var(--section); }
 
 @media (max-width: 800px) {
+    .stage {width:min(61vw,17rem)}
+    .hero {padding-block:7rem 3rem;gap:1.5rem}
     .hero, .golf-copy, .shlob-grid, .it-grid, .contact { grid-template-columns: minmax(0, 1fr); }
     .shlob-grid, .it-grid { row-gap: 3rem; }
 }
@@ -150,15 +171,8 @@ input:focus,textarea:focus {border-color:var(--cyan)}
     nav .button {padding:.4rem;gap:.35rem}
     .menu:not([hidden])+nav:not(.open) {display:none}
     nav.open {display:grid;grid-template-columns:1fr;padding-block:1rem}
-    .hero .wrap {display:block;padding:8rem 0 1rem;min-height:100svh}
-    .hero-copy {width:100%}
-    h1 {font-size:clamp(2rem,10.5vw,4.5rem)}
+    .missing h1 {font-size:clamp(2rem,10.5vw,4.5rem)}
     .hero .lead {margin-top:1rem;font-size:1.1rem}
-    .stage {top:auto;bottom:3rem;left:50%;width:min(104vw,31rem);transform:translateX(-50%)}
-    .rail {position:relative;margin-top:min(100vw,31rem);bottom:0;justify-content:center}
-    .rail:has(#controls:not([hidden])) a {display:none}
-    .actions {gap:.6rem;margin-top:1.25rem}
-    .actions .button {font-size:1rem;gap:.5rem;padding:.75rem}
     .modules {grid-template-columns:14% 1fr}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -182,3 +196,4 @@ input:focus,textarea:focus {border-color:var(--cyan)}
     #map {max-width:15rem}
     #map[hidden] {display:none!important}
 }
+@media(max-width:800px){.hero h1{font-size:clamp(2rem,10.5vw,4.5rem)}}

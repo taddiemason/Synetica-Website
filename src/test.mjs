@@ -73,3 +73,26 @@ test('service network exposes six projected targets and selects a service',()=>{
     assert.equal(items[0].open,true);
     delete global.document;
 });
+
+import {productMark} from './mark.js';
+import {Box3,Texture,Vector3} from 'three';
+test('3D product faces and rotating hub align with the original SVG links',async()=>{
+    const file=readFileSync('dist/public/models/core.glb');
+    const {scene}=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.length),'');
+    const {group,animate}=productMark(scene,new Texture(),new Texture());
+    const html=readFileSync('dist/public/index.html','utf8');
+    const mark=html.slice(html.indexOf('<svg class="mark"'),html.indexOf('</svg>'));
+    const links=[...mark.matchAll(/<a href="#([^"]+)"[^>]*>\s*<circle [^>]*cx="(\d+)" cy="(\d+)" r="(\d+)"/g)];
+    assert.deepEqual(links.map(m=>m[1]),['daily-6','shlob','it']);
+    const nodes=group.children.filter(o=>o.isGroup);
+    for (let i=0;i<3;i++) {
+        animate(1,.5,0,0,i);
+        const [,,cx,cy,r]=links[i];
+        const node=nodes.find(o=>o.position.x===cx-280 && o.position.y===360-cy);
+        assert.ok(node.scale.x>1.03);
+        const box=new Box3().setFromObject(node,true);
+        const size=box.getSize(new Vector3());
+        assert.ok(Math.abs(size.x-2*r)<20 && Math.abs(size.y-2*r)<20);
+        assert.ok(box.min.x>=-280 && box.max.x<=280 && box.min.y>=-360 && box.max.y<=360);
+    }
+});

@@ -50,8 +50,9 @@ The first script saves the beveled master, renders the full view and empty chamb
 in Cycles, and exports just the unmodified moving meshes. The second adds keyframes
 to the master. The GLB uses browser-controlled transforms, separate from the Blender
 timeline. The web scene expects Rotor0, Rotor1, Rotor2 and Processor prefixes.
-Preserve the model origin and camera roll when editing. The chamber is a baked
-backdrop, not navigable geometry. No external texture dependencies or decoders.
+Preserve the model origin when editing. src/mark.js places the GLB in the IT hub.
+Its orthographic camera matches the original SVG coordinates. The Daily 6 texture
+comes from node-daily6.webp and the SHLOB face uses the local font.
 
 Styles use the original local Atkinson font, system monospace, cyan for action
 and violet for secondary illumination. Shared classes include wrap, tag, button,
@@ -59,12 +60,12 @@ secondary, lead and rail. Keep native details/summary elements in service order.
 Each is the keyboard equivalent of one projected node. The model, network and
 shader visualize services without consuming live operational data. The shared
 canvas moves between hero and services. Reduced motion and data saver can use
-the static poster. Smaller devices load a 600 px poster and fewer particles.
+the original linked SVG without loading the 3D module.
 
 ## Validation and remaining work
 
 An offline clean install, frontend bundle, Worker dry run (35 public files),
-six Node checks and Cycles preview inspection succeeded in this workspace.
+seven Node checks and Cycles preview inspection succeeded in this workspace.
 The negative email test intentionally triggers a Worker error log. Tests cover
 method handling, missing fields, honeypot, mock delivery, HTML escaping, failure,
 asset references, redirects, Three.js parsing and a projected network selection.
@@ -73,7 +74,7 @@ The sandbox denied socket operations. Wrangler dev failed during interface
 enumeration and Brave, Firefox and Qt WebEngine could not start. Browser captures,
 device and assistive technology tests, GPU and memory profiling, Lighthouse, real
 email delivery and production integration remain unverified. No scores are claimed.
-The scroll animation covers the hero. The games retain their own imagery and
+The hero responds to pointer movement and keyboard focus. The games retain their own imagery and
 contact remains HTML. There is no full facility flythrough or separate hardware tour.
 
 For browser QA on a machine with browser support, use a disposable checkout with

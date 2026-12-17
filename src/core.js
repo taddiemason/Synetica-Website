@@ -1,21 +1,22 @@
+import {productMark,hockeyTexture} from './mark.js';
 import {network} from './network.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// Keep the Cycles poster visible until both layers are ready.
+// Retain the linked SVG until the first complete 3D frame.
 export async function mount(stage, reduced) {
     const host = stage.querySelector('#scene');
     const controls = document.querySelector('#controls');
-    const split = document.querySelector('#split');
+    const links = [...stage.querySelectorAll('.mark a')];
     const pause = document.querySelector('#pause');
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
     if (!context) return;
-    const back = new Image();
-    back.src = '/images/chamber.webp';
-    const [{scene:model}] = await Promise.all([
-        new GLTFLoader().loadAsync('/models/core.glb'), back.decode()
+    const [{scene:model},golf] = await Promise.all([
+        new GLTFLoader().loadAsync('/models/core.glb'),
+        new T.TextureLoader().loadAsync('/images/node-daily6.webp'),
+        document.fonts.ready
     ]);
     if (reduced.matches) return;
     const renderer = new T.WebGLRenderer({canvas, context, alpha:true, antialias:true});
@@ -33,19 +34,10 @@ export async function mount(stage, reduced) {
     generator.dispose();
     room.dispose();
     let inMap=false;
-    const camera = new T.PerspectiveCamera(40, 1, .1, 50);
-    const pivot = new T.Group();
-    model.rotation.x = Math.PI / 2;
-    pivot.add(model);
-    scene.add(pivot, new T.HemisphereLight(0xe4f8ff,0x4f79cc,2.4));
-    const rings = [[],[],[]];
-    const glow = new Set();
-    model.traverse(mesh => {
-        if (!mesh.isMesh) return;
-        const rotor = /^Rotor(\d)/.exec(mesh.name);
-        if (rotor) rings[+rotor[1]].push(mesh);
-        if (mesh.material.emissiveIntensity > 0 && mesh.material.emissive.getHex()) glow.add(mesh.material);
-    });
+    const camera = new T.OrthographicCamera(-280,280,360,-360,1,2000);
+    camera.position.z=800;
+    const mark = productMark(model,golf,hockeyTexture());
+    scene.add(mark.group, new T.HemisphereLight(0xe4f8ff,0x4f79cc,2.4));
     function light(color, strength, x, y, z) {
         const lamp = new T.DirectionalLight(color,strength);
         lamp.position.set(x,y,z);
@@ -55,21 +47,13 @@ export async function mount(stage, reduced) {
     light(0xd5eeff,4,-4,5,6);
     light(0x886aff,3,5,-1,2);
     const rim = light(0x00cbff,3,-3,-4,1);
-    const particles = new T.BufferGeometry();
-    const count = innerWidth < 800 ? 80 : 240;
-    const coords = Float32Array.from({length:count*3},()=>Math.random()*10-5);
-    particles.setAttribute('position',new T.BufferAttribute(coords,3));
-    const dust = new T.Points(particles,new T.PointsMaterial({
-        color:0x94faff,transparent:true,opacity:.57,size:.018,depthWrite:false
-    }));
-    scene.add(dust);
     let quality = Math.min(devicePixelRatio, innerWidth < 800 ? 1.2 : 1.6);
-    let active = false, paused = false, exploded = false, disposed = false;
-    let x=0, y=0, elapsed=0, spread=0, last=0, frame=0, slow=0;
+    let active = false, paused = false, disposed = false;
+    let x=0, y=0, elapsed=0, last=0, frame=0, slow=0;
     function resize() {
         renderer.setPixelRatio(quality);
         const width = (inMap ? topology : stage).clientWidth;
-        renderer.setSize(width,width,false);
+        renderer.setSize(width,inMap ? width : stage.clientHeight,false);
     }
     function point(event) {
         x=event.clientX/innerWidth-.5;
@@ -91,22 +75,9 @@ export async function mount(stage, reduced) {
             graph.draw(renderer,elapsed,x,y);
             return;
         }
-        const progress=T.MathUtils.clamp(-stage.getBoundingClientRect().top/stage.clientHeight,0,1);
-        spread=T.MathUtils.damp(spread,exploded ? 1 : 0,4,dt);
-        const pulse=Math.sin(elapsed*1.7);
-        glow.forEach(material=>material.emissiveIntensity=2.3+pulse*.46);
-        rings.forEach((parts,i)=>parts.forEach(part=>{
-            part.rotation.y=elapsed*[.12,-.075,.04][i];
-            part.position.y=spread*(.4-i*.78);
-        }));
-        // Match the roll of the master camera and turn the assembly edge-on for inspection.
-        camera.position.set(3.8+spread*5,2.1,12+progress*4-spread*2);
-        camera.lookAt(0,0,0);
-        camera.rotateZ(3.06314);
-        pivot.rotation.y=T.MathUtils.damp(pivot.rotation.y,x*.32+progress*.45,4,dt);
-        pivot.rotation.x=T.MathUtils.damp(pivot.rotation.x,y*.25,4,dt);
-        dust.rotation.z=elapsed*.025;
-        rim.position.x=-3+2*x+pulse;
+        const selected=links.findIndex(link=>link.matches(':hover,:focus-visible'));
+        mark.animate(elapsed,dt,x,y,selected);
+        rim.position.x=-3+2*x+Math.sin(elapsed);
         renderer.render(scene,camera);
     }
     function tick(now) {
@@ -151,8 +122,8 @@ export async function mount(stage, reduced) {
         window.removeEventListener('pointermove',point);
         window.removeEventListener('pagehide',leave);
         reduced.removeEventListener('change',dispose);
-        split.onclick=pause.onclick=null;
-        scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
+        pause.onclick=null;
+        scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});
         renderer.dispose();
         canvas.remove();
     }
@@ -172,15 +143,6 @@ export async function mount(stage, reduced) {
         pause.classList.toggle('paused',paused);
         document.body.classList.toggle('paused',paused);
         sync();
-    };
-    split.onclick=()=>{
-        exploded=!exploded;
-        split.textContent=exploded?'Reassemble':'Explode core';
-        split.setAttribute('aria-pressed',String(exploded));
-        if (paused) {
-            spread=Number(exploded);
-            draw(last);
-        }
     };
     resize();
     draw(performance.now());
