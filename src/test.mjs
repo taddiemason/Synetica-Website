@@ -34,7 +34,7 @@ test('no success when delivery fails',async()=>{
 });
 test('published pages, references, redirects, and source isolation',()=>{
     const root='dist/public';
-    for(const page of ['/index.html','/404.html','/terms.html','/privacy.html']){
+    for(const page of ['/index.html','/404.html','/terms.html','/privacy.html','/daily-6.html','/shlob.html','/it-services.html']){
         const html=readFileSync(root+page,'utf8');
         for(const [,url] of html.matchAll(/(?:href|src|srcset)="([^"?]+)/g)){
             if(url.startsWith('/')) {
@@ -123,4 +123,39 @@ test('publisher notices, policies and contact disclosure ship together', () => {
         assert.doesNotMatch(html,/®/);
     }
     assert.match(readFileSync('dist/public/index.html','utf8'),/<form[^>]*>[\s\S]*?form-privacy[\s\S]*?<\/form>/);
+});
+
+test('each detail page has a canonical route, one heading and valid contact topics',()=>{
+    const home=readFileSync('dist/public/index.html','utf8');
+    for(const slug of ['daily-6','shlob','it-services']){
+        const page=readFileSync('dist/public/'+slug+'.html','utf8');
+        assert.ok(home.includes('href="/'+slug+'"'));
+        assert.ok(page.includes('rel="canonical" href="https://synetica.us/'+slug+'"'));
+        assert.equal(page.match(/<h1>/g)?.length,1);
+        assert.ok(page.includes('href="/'+slug+'" aria-current="page"'));
+        const links=[...page.matchAll(/href="(\/\?topic=[^"]+#contact)"/g)];
+        assert.ok(links.length>=3);
+        for(const [,url] of links){
+            const topic=new URL(url,'https://synetica.us').searchParams.get('topic');
+            assert.ok(home.includes('<option>'+topic+'</option>'),topic);
+        }
+    }
+});
+test('contact topic reaches mock email with the original message',async()=>{
+    const sent=[];
+    const response=await worker.fetch(post({...input,topic:'Managed IT'}),{
+        EMAIL_FROM:'sender@example.invalid',CONTACT_TO:'target@example.invalid',
+        EMAIL:{send:async message=>sent.push(message)}
+    });
+    assert.equal(response.status,200);
+    assert.match(sent[0].text,/Managed IT[\s\S]+Test only/);
+});
+test('interactive stack has three independently movable layers and a poster',async()=>{
+    const file=readFileSync('dist/public/models/stack.glb');
+    const {scene}=await new GLTFLoader().parseAsync(new Uint8Array(file).buffer,'');
+    const parts=['Base','Board','Crown'].map(name=>scene.children.filter(o=>o.name.startsWith(name)));
+    assert.ok(parts.every(layer=>layer.length));
+    const boxes=parts.map(layer=>layer.reduce((box,o)=>box.expandByObject(o),new Box3()));
+    assert.ok(boxes[0].max.y<boxes[1].min.y && boxes[1].max.y<boxes[2].min.y);
+    assert.ok(existsSync('dist/public/images/stack.webp'));
 });

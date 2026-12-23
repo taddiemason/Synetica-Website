@@ -12,7 +12,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Synetica">
-    <meta property="og:title" content="Synetica: we make games. We also do IT.">
+    <meta property="og:title" content="Synetica | Sports games and business IT in Buffalo, NY">
     <meta property="og:description" content="Daily 6 golf, SHLOB fantasy hockey playoff pools and IT services from Buffalo, NY.">
     <meta property="og:url" content="https://synetica.us/">
     <meta property="og:image" content="https://synetica.us/images/social-card.png">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=legal1">
+    <link rel="stylesheet" href="/styles.css?v=studio2">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,16 +50,30 @@
         <a class="logo" href="/"><img src="/images/synetica-logo.png" width="350" height="98" alt="Synetica"><sup>™</sup></a>
         <button class="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
         <nav id="links" aria-label="Main">
-            <a href="#daily-6">Daily 6</a>
-            <a href="#shlob">SHLOB</a>
-            <a href="#it">IT services</a>
-            <a class="button" href="#contact">Contact</a>
+            <a href="/daily-6">Daily 6</a>
+            <a href="/shlob">SHLOB</a>
+            <a href="/it-services">IT services</a>
+            <a class="button" href="/#contact">Get in touch ↗</a>
         </nav>
     </header>
 
     <main id="main">
         <section class="hero wrap" aria-labelledby="headline">
-            <div class="stage">
+            <div class="hero-copy">
+                <p class="tag">Buffalo, New York</p>
+                <h1 id="headline"><span>Games for fans.</span> <span>IT for business.</span></h1>
+                <p class="lead">We build golf and fantasy hockey games, and help Western New York businesses manage their technology and protect their data.</p>
+                <div class="actions">
+                    <a class="button" href="#games">Explore games</a>
+                    <a class="button secondary" href="/it-services">IT services</a>
+                </div>
+            </div>
+            <div class="showcase">
+              <div class="viewer">
+                <div id="stack">
+                    <img src="/images/stack.webp" width="1250" height="1250" alt="Synetica’s three connected dots on a stack of machined circuit boards" fetchpriority="high">
+                </div>
+                <div class="stage" hidden>
                 <div id="scene" aria-hidden="true"></div>
                 <svg class="mark" viewBox="0 0 560 720" role="group" aria-label="Games and IT services">
                     <defs>
@@ -96,71 +110,57 @@
                         </g>
                     </a>
                 </svg>
-            </div>
-            <div class="hero-copy">
-                <h1 id="headline"><span>We make games.</span> <span>We also do IT.</span></h1>
-                <p class="lead">Synetica is the Buffalo, New York company behind Daily 6 golf and SHLOB Fantasy Sports. We also handle IT and cybersecurity for businesses in Western New York.</p>
                 <div id="controls" hidden>
                     <button id="pause">Pause motion</button>
                 </div>
+                </div>
+              </div>
+              <div class="viewer-actions" hidden>
+                <button id="inspect" aria-pressed="false">View in 3D</button>
+                <button id="separate" aria-pressed="false" hidden>Separate layers</button>
+                <button id="directory" aria-pressed="false">Product map</button>
+              </div>
+              <small id="viewer-status" role="status"></small>
             </div>
         </section>
 
-        <section class="golf" id="daily-6" aria-labelledby="golf-title">
-            <picture>
-                <source media="(max-width: 640px)" srcset="/images/daily6-sarajevo-tall.webp" width="645" height="1140">
-                <img loading="lazy" class="golf-shot" src="/images/daily6-sarajevo.webp" width="2000" height="1075" alt="Daily 6 in play: a golfer on the first tee at Sarajevo, with autumn trees lining the fairway.">
-            </picture>
-            <div class="wrap golf-copy">
-                <div>
-                    <p class="tag">01 &nbsp; / &nbsp; Browser golf</p>
-                    <h2 id="golf-title">Daily 6<sup>™</sup></h2>
-                    <p class="lead">Six holes of golf a day, one swipe a shot.</p>
-                    <a class="button" href="https://golf.synetica.us">Play Daily 6</a>
-                </div>
-                <div class="prose">
-                    <p>Everyone gets the same six holes each day. You have three tries at them and your best round counts. Once you're done, race a friend's round and see where you lost it.</p>
-                    <p>It runs in the browser on your phone or computer. A free account is all you need.</p>
-                </div>
-            </div>
-            <ul class="courses wrap">
-                <li><img src="/images/course-mogadishu.webp" width="800" height="600" loading="lazy" alt="Palm trees around a par 3 green"><span>Mogadishu Country Club</span></li>
-                <li><img src="/images/course-kabul.webp" width="800" height="600" loading="lazy" alt="Dry brown hills and pines behind a par 3"><span>Kabul National Golf &amp; Country Club</span></li>
-                <li><img src="/images/course-pyongyang.webp" width="800" height="600" loading="lazy" alt="Flat-topped pines along a shaded fairway"><span>Pyongyang Presidential Golf Club</span></li>
-            </ul>
-        </section>
-
-        <section class="shlob" id="shlob" aria-labelledby="shlob-title">
-            <div class="wrap shlob-grid">
-                <div>
-                    <p class="tag">02 &nbsp; / &nbsp; Playoff fantasy hockey</p>
-                    <h2 id="shlob-title">SHLOB Fantasy Sports<sup>™</sup></h2>
-                    <p class="lead">Who’s still scoring for you in June?</p>
-                    <p class="pool-copy">Everyone picks from the same NHL player pool. No draft to schedule. When a team gets knocked out, you keep the points its players earned, but you can’t replace them.</p>
-                    <a class="button" href="https://shlobsports.com/playoffs">Start a playoff pool</a>
-                    <a class="shlob-home" href="https://shlobsports.com/">Visit SHLOB ↗</a>
-                </div>
-                <img class="shlob-shot" src="/images/shlob-playoffs.webp" width="1450" height="1100" loading="lazy" alt="SHLOB Fantasy Hockey puck on scratched rink ice, stamped Buffalo 1985.">
-            </div>
-            <div class="wrap season-links">
-                <a href="https://shlobsports.com/regular-season">
-                    <strong>Regular season ↗</strong>
-                    Run a snake draft or auction, make trades and pick up free agents. NHL stats update your standings automatically.
-                </a>
-                <a href="https://shlobsports.com/best-puck">
-                    <strong>Best Puck<sup>™</sup> ↗</strong>
-                    Pick your roster and let SHLOB count your best players each week or over the full season.
-                </a>
-            </div>
-        </section>
+        <div class="portfolio wrap" id="games">
+          <div class="section-intro">
+            <p class="tag">Our games</p>
+            <h2>Pick your sport.</h2>
+          </div>
+          <div class="products">
+            <section id="daily-6" aria-labelledby="golf-title">
+              <a class="shot" href="/daily-6" aria-label="Discover Daily 6 golf"><img src="/images/daily6-sarajevo.webp" width="2000" height="1075" alt="Golfer on the first tee in Sarajevo"></a>
+              <div class="product-copy">
+                <p class="tag">01 &nbsp; / &nbsp; Browser golf</p>
+                <h3 id="golf-title">Daily 6<sup>™</sup></h3>
+                <p>Six holes, three tries, one score to beat. Play today’s course on your phone or computer, then race a friend’s round.</p>
+                <div class="actions"><a class="button" href="/daily-6">Explore Daily 6</a><a href="https://golf.synetica.us">Play now ↗</a></div>
+              </div>
+            </section>
+            <section id="shlob" aria-labelledby="shlob-title">
+              <a class="shot" href="/shlob" aria-label="Discover SHLOB fantasy hockey"><img src="/images/shlob-playoffs.webp" width="1450" height="1100" alt="SHLOB puck resting on rink ice"></a>
+              <div class="product-copy">
+                <p class="tag">02 &nbsp; / &nbsp; Fantasy hockey</p>
+                <h3 id="shlob-title">SHLOB Fantasy Sports<sup>™</sup></h3>
+                <p>Start a playoff pool without scheduling a draft. Pick from the same NHL player pool as your friends and follow the standings through the Final.</p>
+                <div class="actions"><a class="button" href="/shlob">Explore SHLOB</a><a href="https://shlobsports.com/playoffs">Start a playoff pool ↗</a></div>
+                <details><summary><img src="/images/shlob-crest.png" width="28" height="28" alt="">More ways to play</summary>
+                  <div class="format-links"><a href="https://shlobsports.com/">Visit SHLOB ↗</a><a href="https://shlobsports.com/regular-season">Regular season ↗</a><a href="https://shlobsports.com/best-puck">Best Puck ↗</a></div>
+                </details>
+              </div>
+            </section>
+          </div>
+        </div>
 
         <section class="it" id="it" aria-labelledby="it-title">
             <div class="wrap it-grid">
                 <div>
-                    <p class="tag">03 &nbsp; / &nbsp; Business services</p>
+                    <p class="tag">Business services</p>
                     <h2 id="it-title">IT and cybersecurity</h2>
-                    <p class="lead">We build and run our own software, and we bring the same skills to local businesses.</p>
-                    <a class="button" href="#contact">Ask about IT work</a>
+                    <p class="lead">We help Western New York businesses keep their systems running, protect their data and support their staff.</p>
+                    <a class="button" href="/it-services">Explore IT services →</a>
                     <div id="map" hidden>
                         <div id="topology" aria-hidden="true"></div>
                         <button id="map-pause">Pause motion</button>
@@ -172,12 +172,12 @@
                         <circle cx="24" cy="180" r="8"/>
                     </svg>
                     <div>
-                        <details name="service"><summary>Cybersecurity</summary><p>Finding the weak spots in your systems and accounts, and closing them.</p></details>
-                        <details name="service"><summary>Managed IT</summary><p>Looking after your computers, accounts and everyday support.</p></details>
-                        <details name="service"><summary>Cloud</summary><p>Moving to cloud services, and keeping them tidy afterwards.</p></details>
+                        <details name="service"><summary>Cybersecurity</summary><p>We review your systems and accounts for security gaps and help you fix them.</p></details>
+                        <details name="service"><summary>Managed IT</summary><p>We manage computers and user accounts and provide day-to-day technical support.</p></details>
+                        <details name="service"><summary>Cloud</summary><p>We migrate your business to the cloud and manage access and configuration after the move.</p></details>
                         <details name="service"><summary>Networks</summary><p>Wi-Fi, firewalls and switches, set up to suit your building.</p></details>
-                        <details name="service"><summary>Backup and recovery</summary><p>Copies of your data, and a plan for getting it back.</p></details>
-                        <details name="service"><summary>Websites and consulting</summary><p>A new site, or advice before you spend money on something.</p></details>
+                        <details name="service"><summary>Backup and recovery</summary><p>We back up your data and plan how to restore it after an outage.</p></details>
+                        <details name="service"><summary>Websites and consulting</summary><p>We build business websites and help you evaluate technology investments.</p></details>
                     </div>
                 </div>
             </div>
@@ -185,9 +185,9 @@
 
         <section class="contact wrap" id="contact" aria-labelledby="contact-title">
             <div>
-                <p class="tag">04 &nbsp; / &nbsp; Get in touch</p>
-                <h2 id="contact-title">Contact</h2>
-                <p class="lead">Tell us what you need, or what broke in the game.</p>
+                <p class="tag">Buffalo, NY</p>
+                <h2 id="contact-title">Get in touch.</h2>
+                <p class="lead">For business inquiries or game support, tell us how we can help.</p>
                 <address>
                     <a href="mailto:info@synetica.us">info@synetica.us</a>
                     <a href="tel:+17162592627">(716) 259-2627</a>
@@ -200,6 +200,14 @@
                 <label>Email <input type="email" name="email" autocomplete="email" required></label>
                 <label><span>Phone <small>optional</small></span> <input type="tel" name="phone" autocomplete="tel"></label>
                 <label><span>Company <small>optional</small></span> <input type="text" name="company" autocomplete="organization"></label>
+                <label class="full">I’m interested in
+                    <select id="topic" name="topic">
+                        <option value="">General inquiry</option>
+                        <option>Daily 6</option><option>SHLOB</option>
+                        <option>Managed IT</option><option>Cybersecurity</option><option>Cloud</option>
+                        <option>Networks</option><option>Backup and recovery</option><option>Websites and consulting</option>
+                    </select>
+                </label>
                 <label class="full">Message <textarea name="message" rows="6" required></textarea></label>
                 <p class="full form-privacy">We use these details to respond to your inquiry. <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>
                 <div class="full form-end">
@@ -220,6 +228,6 @@
         <p>Synetica Ltd. uses Synetica™, Daily 6™, SHLOB™, SHLOB Fantasy Sports™ and Best Puck™ as trademarks. Other trademarks and logos belong to their respective owners.</p>
         <p>Synetica and SHLOB Fantasy Sports are not affiliated with, sponsored by or endorsed by the National Hockey League or its member teams.</p>
     </footer>
-    <script src="/script.js?v=playoffs1" defer></script>
+    <script src="/script.js?v=studio2" defer></script>
 </body>
 </html>

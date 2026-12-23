@@ -29,6 +29,7 @@ async function handleContactForm(request, env) {
     const email   = formData.get('email');
     const phone   = formData.get('phone');
     const company = formData.get('company');
+    const topic = String(formData.get('topic') || '').trim().slice(0,60);
     const message = formData.get('message');
 
     if (!name || !email || !message) {
@@ -41,7 +42,7 @@ async function handleContactForm(request, env) {
     await sendFormEmail(env, {
       to: env.CONTACT_TO,
       replyTo: email,
-      ...contactEmail({ name, email, phone, company, message }),
+      ...contactEmail({ name, email, phone, company, message: topic ? topic + "\n\n" + message : message }),
     });
 
     return Response.json({ success: true });
