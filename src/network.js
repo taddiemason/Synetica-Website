@@ -33,7 +33,7 @@ export function network() {
         transparent:true,depthWrite:false,blending:T.AdditiveBlending
     }));
     scene.add(globe,shield);
-    const items=[...document.querySelectorAll('details')];
+    const items=[...document.querySelectorAll('#it details[name=service]')];
     const points=items.map((item,i)=>{
         const a=i*Math.PI/3;
         const position=new T.Vector3(2.48*Math.sin(a),2.48*Math.cos(a),.7*Math.cos(2*a));

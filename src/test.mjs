@@ -59,7 +59,10 @@ test('Three loads each independent rotor, processor and emissive material',async
 });
 test('service network exposes six projected targets and selects a service',()=>{
     const items=Array.from({length:6},()=>({open:false,querySelector:()=>({focus(){}}),scrollIntoView(){}}));
-    global.document={querySelectorAll:()=>items};
+    global.document={querySelectorAll:selector=>{
+        assert.equal(selector,'#it details[name=service]');
+        return items;
+    }};
     const graph=network();
     let target;
     graph.draw({render(scene,camera){
@@ -77,27 +80,43 @@ test('service network exposes six projected targets and selects a service',()=>{
     delete global.document;
 });
 
-import {productMark} from './mark.js';
-import {Box3,Texture,Vector3} from 'three';
-test('3D product faces and rotating hub align with the original SVG links',async()=>{
-    const file=readFileSync('dist/public/models/core.glb');
-    const {scene}=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.length),'');
-    const {group,animate}=productMark(scene,new Texture(),new Texture());
+import {Box3} from 'three';
+import {runInNewContext} from 'node:vm';
+
+test('map links to each dedicated page and keeps the chip outside its hidden region',()=>{
     const html=readFileSync('dist/public/index.html','utf8');
-    const mark=html.slice(html.indexOf('<svg class="mark"'),html.indexOf('</svg>'));
-    const links=[...mark.matchAll(/<a href="#([^"]+)"[^>]*>\s*<circle [^>]*cx="(\d+)" cy="(\d+)" r="(\d+)"/g)];
-    assert.deepEqual(links.map(m=>m[1]),['daily-6','shlob','it']);
-    const nodes=group.children.filter(o=>o.isGroup);
-    for (let i=0;i<3;i++) {
-        animate(1,.5,0,0,i);
-        const [,,cx,cy,r]=links[i];
-        const node=nodes.find(o=>o.position.x===cx-280 && o.position.y===360-cy);
-        assert.ok(node.scale.x>1.03);
-        const box=new Box3().setFromObject(node,true);
-        const size=box.getSize(new Vector3());
-        assert.ok(Math.abs(size.x-2*r)<20 && Math.abs(size.y-2*r)<20);
-        assert.ok(box.min.x>=-280 && box.max.x<=280 && box.min.y>=-360 && box.max.y<=360);
-    }
+    const map=html.split('id="product-map"')[1].split('</div>')[0];
+    assert.deepEqual([...map.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),['/daily-6','/shlob','/it-services']);
+    assert.ok(!map.includes('id="stack"'));
+    assert.match(html,/id="stack" tabindex="0"/);
+    assert.doesNotMatch(html,/View in 3D/);
+});
+
+test('rotation works immediately, across map toggles and with no WebGL',()=>{
+    const script=readFileSync('dist/public/script.js','utf8');
+    const poster={};
+    const stack={querySelector:()=>poster,setPointerCapture(){}};
+    const directory={setAttribute(){},focus(){},click(){this.onclick()}};
+    const map={hidden:true,querySelector:()=>directory};
+    const reset={};
+    const elements={'#directory':directory,'#product-map':map,'#reset-view':reset};
+    runInNewContext(script.slice(script.indexOf('if(stack)')),{
+        stack,document:{querySelector:q=>elements[q] || {}},navigator:{connection:{saveData:true}},Image:class {}
+    });
+    const key=key=>stack.onkeydown({key,preventDefault(){}});
+    key('ArrowLeft');
+    assert.equal(poster.src,'/images/angles/23.webp');
+    directory.click();
+    assert.equal(map.hidden,false);
+    stack.onpointerdown({pointerId:1,isPrimary:true,button:0,clientX:100,clientY:10});
+    stack.onpointermove({pointerId:1,clientX:56,clientY:10});
+    assert.equal(poster.src,'/images/angles/1.webp');
+    map.onkeydown({key:'Escape'});
+    assert.equal(map.hidden,true);
+    assert.equal(poster.src,'/images/angles/1.webp');
+    reset.onclick();
+    assert.equal(poster.src,'/images/angles/0.webp');
+    for(let i=0;i<24;i++) assert.ok(existsSync('dist/public/images/angles/'+i+'.webp'));
 });
 
 test('SHLOB leads with playoffs and ships the new artwork', () => {
@@ -109,7 +128,7 @@ test('SHLOB leads with playoffs and ships the new artwork', () => {
         assert.ok(html.includes('/images/' + name));
         assert.ok(existsSync('dist/public/images/' + name));
     }
-    assert.ok(readFileSync('dist/public/core.js', 'utf8').includes('/images/shlob-crest.png'));
+    assert.ok(html.split('id="product-map"')[1].split('</div>')[0].includes('/images/shlob-crest.png'));
 });
 
 test('publisher notices, policies and contact disclosure ship together', () => {

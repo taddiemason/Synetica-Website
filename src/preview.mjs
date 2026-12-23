@@ -1,9 +1,10 @@
 // Create a file:// preview with local navigation, embedded models and no email delivery.
 import {build} from 'esbuild';
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {cpSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 const root='dist/public/';
 const out='dist/preview/';
 mkdirSync(out,{recursive:true});
+cpSync(root+'images/angles',out+'angles',{recursive:true});
 const read=name=>readFileSync(root+name,'utf8');
 const write=(name,text)=>writeFileSync(out+name,text);
 function inline(path) {
@@ -13,7 +14,7 @@ function inline(path) {
 const css=read('styles.css').replace(/\/(fonts|images)\/[\w.-]+/g,inline);
 const core=await build({entryPoints:['src/core.js'],bundle:true,format:'iife',globalName:'Synetica',minify:true,write:false});
 write('viewer.js',core.outputFiles[0].text.replace(/\/(models|images)\/[\w.-]+\.(?:webp|png|glb)/g,inline));
-const script=read('script.js').replace("import('./core.js?v=studio2')",'Promise.resolve(Synetica)')
+const script=read('script.js').replace('/images/angles/','angles/').replace("import('./core.js?v=atlas1')",'Promise.resolve(Synetica)')
     .replace('event.preventDefault();',"event.preventDefault();\n    setStatus('Preview only. No message sent.'); return;");
 for(const name of ['index','daily-6','shlob','it-services','terms','privacy','404']){
     const html=read(name+'.html')

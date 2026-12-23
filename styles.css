@@ -62,34 +62,8 @@ main:has(.hero) {background:radial-gradient(ellipse 46rem 40rem at 78% 20rem,#10
 }
 .hero h1 span {display:block;color:var(--white)}
 .hero h1 span+span {color:var(--cyan)}
-.stage {position:relative;width:min(100%,26rem);aspect-ratio:7/9;justify-self:center}
-#scene,.mark {position:absolute;inset:0;width:100%;height:100%}
-#scene {pointer-events:none;filter:drop-shadow(0 12px 22px #00ddee22)}
 canvas {width:100%;height:100%;display:block}
-.mark {overflow:visible}
-.mark-lines {stroke:var(--silver);stroke-width:34}
-.mark-ring,.mark-hub {fill:#00b3b3}
-.mark-shlob {fill:#091522}
-.mark text {font-size:54px;font-weight:800;fill:var(--void)}
-.mark .mark-shlob-text {fill:#f5ecd5;font-size:38px}
-.mark a {cursor:pointer;outline:none}
-.mark a>* {pointer-events:all}
-.ready .mark-lines,.ready .mark a>* {opacity:0}
-.mark a:is(:hover,:focus-visible) circle:first-child {
-    stroke:var(--cyan);stroke-width:6;opacity:1
-}
-.ready .mark a:is(:hover,:focus-visible) circle:first-child {fill:transparent}
-.mark a:focus-visible circle:first-child {stroke:var(--amber)}
-.mark .destination {opacity:0;pointer-events:none;fill:var(--deep)}
-.mark .destination rect {stroke:var(--cyan);stroke-width:2}
-.mark .destination text {font-size:25px;font-weight:600;fill:var(--white)}
-.mark a:is(:hover,:focus-visible) .destination {opacity:1}
-#controls {position:absolute;top:100%;width:100%;text-align:center}
-.menu,#pause {padding:.85rem .2rem}
-#pause {font:var(--mono);color:var(--muted);margin-top:.75rem}
-#pause:hover {color:var(--white)}
-#pause:before {content:"Ⅱ";color:var(--cyan);margin-right:.65rem}
-#pause.paused:before {content:"▷"}
+.menu {padding:.85rem .2rem}
 .golf,.shlob,.it,.contact,.site-footer {border-top:1px solid var(--line)}
 .golf {background:var(--obsidian)}
 .shlob {background:#091522;padding-block:var(--section)}
@@ -152,7 +126,6 @@ textarea { resize: vertical; }
 .missing { padding-block: var(--section); }
 
 @media (max-width: 800px) {
-    .stage {width:min(53vw,16rem)}
     .actions .button {padding:.75rem 1rem;gap:.5rem;font-size:1rem}
     .hero-copy {max-width:34rem;margin:auto}
     .hero {padding-block:8rem 5rem;gap:2rem}
@@ -253,14 +226,8 @@ main:has(.hero),main.detail {background:radial-gradient(ellipse 50vw 40rem at 76
 .viewer:after {inset:6% 4%;border-radius:50%;background:radial-gradient(ellipse,#097e9e63,transparent 69%)}
 #stack {width:100%;aspect-ratio:1}
 #stack img {filter:drop-shadow(0 2rem 2rem #01070a80)}
-#stack canvas {touch-action:none;cursor:grab}
-#stack canvas:active {cursor:grabbing}
-.viewer .stage {width:70%;max-width:25rem;align-self:start}
-#controls {top:98%}
-#pause {margin:0;padding:.5rem}
 .viewer-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;position:relative}
 .viewer-actions button {display:flex;align-items:center;gap:.55rem;border:1px solid #385061;background:#0a1723;border-radius:2rem;color:#c3d1de;font-size:.88rem;font-weight:550;padding:.52rem .97rem;min-height:40px}
-#inspect:before {content:"◇";color:var(--cyan);font-size:1.22rem;line-height:1}
 .viewer-actions button:is(:hover,[aria-pressed=true]) {border-color:var(--cyan);color:var(--cyan)}
 #viewer-status {display:block;text-align:center;position:absolute;top:100%;width:100%;font-size:.9rem;color:var(--muted);padding-top:.5rem}
 .portfolio {border-top:1px solid var(--line);padding-block:var(--section)}
@@ -319,7 +286,6 @@ select {width:100%;min-width:0;border-radius:.5rem;border:1px solid #7b8c8b;padd
     .products {gap:3.5rem}
     .product-copy {padding-top:1.5rem}
     .detail-hero {padding-top:7.5rem;gap:2.5rem}
-    .viewer .stage {width:66%}
     .detail-hero img.it-core {width:78%}
     .it-grid .modules {grid-template-columns:10% minmax(0,1fr)}
     .tag {letter-spacing:.09em}
@@ -329,4 +295,39 @@ select {width:100%;min-width:0;border-radius:.5rem;border:1px solid #7b8c8b;padd
     .hero .actions .button {font-size:.91rem;padding:.68rem;gap:.35rem}
     .it-grid .modules {display:block}
     .it-grid .network {display:none}
+}
+
+/* Keep one interactive chip mounted across both views. */
+.viewer {container-type:inline-size;grid-template-columns:minmax(0,1fr)}
+#stack {position:relative;z-index:1;cursor:grab;touch-action:pan-y;user-select:none;transition:transform .4s cubic-bezier(.2,.7,.25,1)}
+#stack:active {cursor:grabbing}
+#stack canvas,#stack img {position:absolute;inset:0;pointer-events:none}
+.viewer:has(#product-map:not([hidden])) #stack {transform:scale(.63)}
+#product-map,#product-map svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#product-map svg {fill:none;stroke:#62e6da99;stroke-width:.38}
+#product-map circle:first-child {stroke:#78c5e147;stroke-width:.22;stroke-dasharray:.8 1.4}
+#product-map circle:not(:first-child) {fill:var(--cyan);stroke:#184556;stroke-width:.5}
+#product-map a {
+    --accent:#75ebbe;
+    position:absolute;z-index:2;top:2%;left:1%;width:47%;min-height:15%;pointer-events:auto;
+    display:flex;align-items:center;gap:2cqw;padding:1.8cqw 2.1cqw;
+    background:linear-gradient(120deg,#12283a,#091622);border:1px solid #385364;border-radius:2.8cqw;
+    box-shadow:0 8px 24px #0004;color:var(--white);line-height:1.1;font-size:clamp(.85rem,3.4cqw,1.38rem);font-weight:670;
+    transition:border-color .2s,transform .2s;
+}
+#product-map a:nth-of-type(2) {left:auto;right:1%;--accent:#a7d7ff}
+#product-map a:last-child {top:auto;bottom:2%;left:24%;width:52%;--accent:#79e0ff}
+#product-map a:is(:hover,:focus-visible) {border-color:var(--accent);transform:translateY(-3px)}
+#product-map img {width:10cqw;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#08121e}
+#product-map a:nth-of-type(2) img {object-fit:contain;padding:1cqw}
+#product-map small {display:block;margin-top:.38em;font-size:clamp(.7rem,2.6cqw,1rem);color:var(--accent);font-weight:450}
+#product-map a:after {content:"↗";margin-left:auto;color:var(--accent)}
+#directory[aria-expanded=true] {border-color:var(--cyan);color:var(--cyan)}
+.viewer-actions {margin-top:.55rem}
+@container (max-width:370px) {
+    #product-map a:after {display:none}
+    #product-map a {min-height:17%}
+}
+@media(max-width:410px) {
+    .viewer-actions button {padding:.4rem .48rem;font-size:.76rem}
 }

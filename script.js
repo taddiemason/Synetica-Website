@@ -58,60 +58,72 @@ addEventListener('scroll', highlight, { passive: true });
 highlight();
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const stage = document.querySelector('.stage');
+const stack = document.querySelector('#stack');
 if (form) {
     const topic = new URLSearchParams(location.search).get('topic');
     const field = form.elements.topic;
     if ([...field.options].some(o=>o.value===topic)) field.value=topic;
 }
-if(stage) {
-    const stack=document.querySelector('#stack');
-    const inspect=document.querySelector('#inspect');
+if(stack) {
+    const poster=stack.querySelector('img');
     const separate=document.querySelector('#separate');
     const directory=document.querySelector('#directory');
+    const map=document.querySelector('#product-map');
     const status=document.querySelector('#viewer-status');
-    const load=()=>import('./core.js?v=studio2');
-    let viewer, mapStarted=false;
-    function startMap() {
-        if(mapStarted || reduced.matches || navigator.connection?.saveData) return;
-        mapStarted=true;
-        load().then(module=>module.mount(stage,reduced)).catch(()=>{mapStarted=false});
+    const load=()=>import('./core.js?v=atlas1');
+    let viewer, pointer, yaw=.61, pitch=.615;
+    const step=Math.PI/12;
+    const angles=new Map();
+
+    function draw() {
+        if(viewer) return viewer.orient(yaw,pitch);
+        // Lightweight turntable while loading or when WebGL is unavailable.
+        const index=((Math.round((yaw-.61)/step)%24)+24)%24;
+        if(!angles.has(index)) {
+            const frame=new Image();
+            frame.src='/images/angles/'+index+'.webp';
+            angles.set(index,frame);
+        }
+        poster.src=angles.get(index).src;
     }
-    const nearServices=new IntersectionObserver(entries=>{
-        if(entries.some(e=>e.isIntersecting)) startMap();
-    },{rootMargin:'250px'});
-    nearServices.observe(document.querySelector('#it'));
-    document.querySelector('.viewer-actions').hidden=false;
-    function show(mode) {
-        stage.hidden=mode!=='map';
-        stack.hidden=!stage.hidden;
-        inspect.setAttribute('aria-pressed',mode==='model');
-        directory.setAttribute('aria-pressed',mode==='map');
-        separate.hidden=mode!=='model';
-        if(viewer) viewer.canvas.hidden=mode!=='model';
-        stack.querySelector('img').hidden=mode==='model';
-        status.textContent=mode==='model'?'Drag or use arrow keys to rotate.':mode==='map'?'Choose a product to explore.':'';
+    function turn(dx,dy){
+        yaw+=dx;
+        pitch=Math.max(.12,Math.min(1.47,pitch+dy));
+        draw();
     }
-    directory.onclick=()=>{
-        show(stage.hidden?'map':'poster');
-        if(!stage.hidden) startMap();
+    function reset(){
+        yaw=.61;
+        pitch=.615;
+        draw();
+    }
+    stack.onpointerdown=e=>{
+        if(!e.isPrimary || e.button!==0) return;
+        stack.setPointerCapture(e.pointerId);
+        pointer=e;
     };
-    function fallback(){
-        viewer=null;
-        show('poster');
-        status.textContent='3D unavailable. Try the product map.';
-    }
-    inspect.onclick=async()=>{
-        if(!separate.hidden) return show('poster');
-        show('poster');
-        inspect.disabled=directory.disabled=true;
-        status.textContent='Loading 3D…';
-        try {
-            viewer ??= await (await load()).inspectStack(stack,reduced,fallback);
-            show('model');
-            viewer.canvas.focus({preventScroll:true});
-        } catch { fallback() }
-        finally { inspect.disabled=directory.disabled=false }
+    stack.onpointermove=e=>{
+        if(pointer?.pointerId!==e.pointerId) return;
+        turn((pointer.clientX-e.clientX)*.012,(e.clientY-pointer.clientY)*.009);
+        pointer=e;
+    };
+    stack.onlostpointercapture=()=>{pointer=null};
+    stack.onkeydown=e=>{
+        const moves={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,.12],ArrowDown:[0,-.12],Home:[.61-yaw,.615-pitch]};
+        if(!Object.hasOwn(moves,e.key)) return;
+        e.preventDefault();
+        turn(...moves[e.key]);
+    };
+    document.querySelector('.viewer-actions').hidden=false;
+    status.textContent='Drag sideways or use ← → to rotate.';
+    document.querySelector('#reset-view').onclick=reset;
+    directory.onclick=()=>{
+        map.hidden=!map.hidden;
+        directory.setAttribute('aria-expanded',!map.hidden);
+        directory.textContent=map.hidden?'Product map':'Close map';
+        if(!map.hidden) map.querySelector('a').focus({preventScroll:true});
+    };
+    map.onkeydown=e=>{
+        if(e.key==='Escape') { directory.click(); directory.focus({preventScroll:true}); }
     };
     separate.onclick=()=>{
         const open=separate.getAttribute('aria-pressed')!=='true';
@@ -119,4 +131,26 @@ if(stage) {
         separate.textContent=open?'Bring together':'Separate layers';
         viewer.split(open);
     };
+    function fallback(){
+        viewer=null;
+        poster.hidden=false;
+        separate.hidden=true;
+        status.textContent='Drag sideways or use ← → to rotate.';
+        draw();
+    }
+    if(!navigator.connection?.saveData) {
+        load().then(module=>module.inspectStack(stack,reduced,fallback)).then(model=>{
+            viewer=model;
+            draw();
+            poster.hidden=true;
+            separate.hidden=false;
+            status.textContent='Drag or use arrow keys to rotate.';
+        }).catch(fallback);
+        const nearServices=new IntersectionObserver(entries=>{
+            if(!entries.some(e=>e.isIntersecting)) return;
+            nearServices.disconnect();
+            load().then(module=>module.mount(reduced)).catch(()=>{ /* retain poster */ });
+        },{rootMargin:'250px'});
+        nearServices.observe(document.querySelector('#it'));
+    }
 }

@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=studio2">
+    <link rel="stylesheet" href="/styles.css?v=atlas1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -70,55 +70,33 @@
             </div>
             <div class="showcase">
               <div class="viewer">
-                <div id="stack">
-                    <img src="/images/stack.webp" width="1250" height="1250" alt="Synetica’s three connected dots on a stack of machined circuit boards" fetchpriority="high">
+                <div id="stack" tabindex="0" role="group" aria-label="Rotate the Synetica chip" aria-describedby="viewer-status">
+                    <img src="/images/stack.webp" width="1250" height="1250" alt="Synetica’s three connected dots on a stack of machined circuit boards" fetchpriority="high" draggable="false">
                 </div>
-                <div class="stage" hidden>
-                <div id="scene" aria-hidden="true"></div>
-                <svg class="mark" viewBox="0 0 560 720" role="group" aria-label="Games and IT services">
-                    <defs>
-                        <clipPath id="node-a"><circle cx="150" cy="150" r="118"/></clipPath>
-                    </defs>
-                    <g class="mark-lines" aria-hidden="true">
-                        <path pathLength="1" d="M150 150 L460 360"/>
-                        <path pathLength="1" d="M150 570 L460 360"/>
-                    </g>
-                    <a href="#daily-6" aria-label="Daily 6 golf">
-                        <circle class="mark-ring" cx="150" cy="150" r="136"/>
-                        <image href="/images/node-daily6.webp" x="32" y="32" width="236" height="236" clip-path="url(#node-a)"/>
-                        <g class="destination" aria-hidden="true" transform="translate(150 245)">
-                            <rect x="-110" y="-24" width="220" height="48" rx="5"/>
-                            <text text-anchor="middle" y="9">Daily 6 golf ↗</text>
-                        </g>
+                <div id="product-map" role="group" aria-label="Explore Synetica" hidden>
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="32"/>
+                        <path d="M24 10V19L40 35 M76 10V19L60 35 M50 66V91"/>
+                        <circle cx="24" cy="19" r="0.8"/><circle cx="76" cy="19" r="0.8"/><circle cx="50" cy="81" r="0.8"/>
+                    </svg>
+                    <a href="/daily-6">
+                        <img src="/images/node-daily6.webp" width="56" height="56" alt="">
+                        <span>Daily 6<small>Browser golf</small></span>
                     </a>
-                    <a href="#shlob" aria-label="SHLOB Fantasy Sports playoff hockey pools">
-                        <circle class="mark-ring" cx="150" cy="570" r="136"/>
-                        <circle class="mark-shlob" cx="150" cy="570" r="118"/>
-                        <image href="/images/shlob-crest.png" x="87" y="476" width="126" height="126"/>
-                        <text class="mark-shlob-text" x="150" y="638" text-anchor="middle">SHLOB</text>
-                        <g class="destination" aria-hidden="true" transform="translate(150 665)">
-                            <rect x="-110" y="-24" width="220" height="48" rx="5"/>
-                            <text text-anchor="middle" y="9">Playoff pools ↗</text>
-                        </g>
+                    <a href="/shlob">
+                        <img src="/images/shlob-crest.png" width="56" height="56" alt="">
+                        <span>SHLOB<small>Fantasy hockey</small></span>
                     </a>
-                    <a href="#it" aria-label="IT and cybersecurity">
-                        <circle class="mark-hub" cx="460" cy="360" r="76"/>
-                        <text x="460" y="378" text-anchor="middle">IT</text>
-                        <g class="destination" aria-hidden="true" transform="translate(445 472)">
-                            <rect x="-110" y="-24" width="220" height="48" rx="5"/>
-                            <text text-anchor="middle" y="9">IT services ↗</text>
-                        </g>
+                    <a href="/it-services">
+                        <img src="/images/core-small.webp" width="56" height="56" alt="">
+                        <span>IT services<small>Support &amp; security</small></span>
                     </a>
-                </svg>
-                <div id="controls" hidden>
-                    <button id="pause">Pause motion</button>
-                </div>
                 </div>
               </div>
               <div class="viewer-actions" hidden>
-                <button id="inspect" aria-pressed="false">View in 3D</button>
+                <button id="directory" aria-expanded="false" aria-controls="product-map">Product map</button>
                 <button id="separate" aria-pressed="false" hidden>Separate layers</button>
-                <button id="directory" aria-pressed="false">Product map</button>
+                <button id="reset-view">Reset view</button>
               </div>
               <small id="viewer-status" role="status"></small>
             </div>
@@ -228,6 +206,6 @@
         <p>Synetica Ltd. uses Synetica™, Daily 6™, SHLOB™, SHLOB Fantasy Sports™ and Best Puck™ as trademarks. Other trademarks and logos belong to their respective owners.</p>
         <p>Synetica and SHLOB Fantasy Sports are not affiliated with, sponsored by or endorsed by the National Hockey League or its member teams.</p>
     </footer>
-    <script src="/script.js?v=studio2" defer></script>
+    <script src="/script.js?v=atlas1" defer></script>
 </body>
 </html>

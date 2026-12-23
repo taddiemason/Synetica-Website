@@ -85,6 +85,6 @@ binding rejects them, so form submissions are never silently dropped.
 
 Edit the main content for `/daily-6`, `/shlob` and `/it-services` in `pages/`. The asset build wraps these sections in the homepage navigation, metadata and legal footer. Run `npm run build` after changing the Three.js source and before running `npm test`.
 
-Run `blender -b -t 6 -P blender/scripts/stack.py` from the project root to rebuild the transparent WebP poster and the interactive stack. Keep the Base, Board and Crown mesh prefixes for the layer controls. The viewer loads the GLB on request. The SVG product map also works without WebGL.
+Run `blender -b -t 6 -P blender/scripts/stack.py` from the project root to rebuild the transparent WebP poster and the interactive stack. Keep the Base, Board and Crown mesh prefixes for the layer controls. The chip loads automatically. Run `blender -b -t 6 -P blender/scripts/stack.py -- --angles` to regenerate its 24 horizontal fallback views for slow connections, data saving and devices without WebGL. The product map keeps the same chip in view.
 
 For a standalone local preview, run `npm run build && node src/preview.mjs` and open `dist/preview/index.html`. Keep the preview folder together. Contact delivery is disabled in this copy.

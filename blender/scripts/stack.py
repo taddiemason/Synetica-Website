@@ -1,4 +1,5 @@
 """From the repository root: blender -b -t 6 -P blender/scripts/stack.py"""
+import sys
 import bpy as b
 from math import sin, cos, pi, atan2, hypot
 from pathlib import Path
@@ -109,7 +110,8 @@ for layer in ['Base','Board','Crown']:
         for o in parts:o.select_set(True)
         b.context.view_layer.objects.active=parts[0]
         b.ops.object.join()
-b.ops.export_scene.gltf(filepath=str(Path('models/stack.glb').resolve()),export_format='GLB',export_animations=False)
+if '--angles' not in sys.argv:
+    b.ops.export_scene.gltf(filepath=str(Path('models/stack.glb').resolve()),export_format='GLB',export_animations=False)
 def aim(o):o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
 for loc,c,power in [((-4,-4,7),(.8,1,1),1000),((4,3,5),(.12,.48,1),1450),((-4,4,2),(.02,1,.82),750),((2,-5,1),(.24,.42,.8),300)]:
     b.ops.object.light_add(type='AREA',location=loc)
@@ -131,5 +133,20 @@ scene.render.resolution_x=scene.render.resolution_y=1250
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='WEBP'
 scene.render.image_settings.quality=94
-scene.render.filepath=str(Path('images/stack.webp').resolve())
-b.ops.render.render(write_still=True)
+if '--angles' in sys.argv:
+    scene.render.resolution_x=scene.render.resolution_y=448
+    scene.cycles.samples=3
+    scene.render.image_settings.quality=84
+    scene.render.use_persistent_data=True
+    out=Path('images/angles')
+    out.mkdir(exist_ok=True)
+    for i in range(24):
+        t=atan2(5.6,8)+i*pi/12
+        r=hypot(5.6,8)
+        scene.camera.location=(r*sin(t),-r*cos(t),6.9)
+        aim(scene.camera)
+        scene.render.filepath=str((out/f'{i}.webp').resolve())
+        b.ops.render.render(write_still=True)
+else:
+    scene.render.filepath=str(Path('images/stack.webp').resolve())
+    b.ops.render.render(write_still=True)
